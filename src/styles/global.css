@@ -106,13 +106,31 @@ nav a:hover { color: #e9b48f; }
 }
 .meta span + span::before { content: ' · '; color: var(--muted); }
 
+/* Cover thumbnails on the home page */
+.post-list li.has-cover { display: grid; grid-template-columns: 180px 1fr; gap: 1.25rem; align-items: start; }
+.thumb img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; display: block; }
+@media (max-width: 560px) {
+  .post-list li.has-cover { grid-template-columns: 1fr; }
+}
+
 /* Article */
+.cover {
+  display: block;
+  width: min(100vw - 2.5rem, 68rem);
+  height: auto;
+  margin: 0 0 2.5rem 50%;
+  transform: translateX(-50%);
+  border-radius: 6px;
+}
 article header { margin-bottom: 2rem; }
 article header h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0.4rem 0 0.6rem; }
 article .lede { color: var(--muted); font-size: 1.25rem; font-style: italic; margin: 0; }
 .prose h2 { font-size: 1.5rem; margin-top: 2.5rem; }
 .prose h3 { font-size: 1.2rem; margin-top: 2rem; }
-.prose img { max-width: 100%; height: auto; border-radius: 4px; }
+.prose img { display: block; max-width: 100%; height: auto; border-radius: 4px; margin: 2rem 0 0.5rem; }
+/* An italic line right after a photo becomes its caption */
+.prose p:has(> img) + p > em:only-child,
+.prose p > img + em { display: block; color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
 .prose blockquote {
   margin: 1.5rem 0;
   padding: 0.25rem 1.25rem;

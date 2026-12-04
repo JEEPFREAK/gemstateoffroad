@@ -21,7 +21,33 @@ Your post goes here.
 
 Commit and push to `main` (or use **Add file → Create new file** right on GitHub). Cloudflare's Git integration rebuilds (`npm run build`) and deploys (`npx wrangler deploy`) in about a minute.
 
-Images: drop them in `public/images/` and reference them as `![Alt text](/images/photo.jpg)`.
+### Posts with photos
+
+Make the post a folder and put the photos next to it:
+
+```
+src/content/posts/owyhee-loop/
+  index.md
+  cover.jpg
+  creek-crossing.jpg
+```
+
+In `index.md`, add a cover photo to the front matter and drop photos anywhere in the text:
+
+```markdown
+---
+title: Owyhee Loop
+date: 2026-12-10
+description: Two days of slickrock and sagebrush.
+cover: ./cover.jpg
+coverAlt: Jeep parked above the canyon at sunset
+---
+
+![Rig crossing the creek](./creek-crossing.jpg)
+*An italic line right under a photo becomes its caption.*
+```
+
+Upload straight from your phone/camera, no resizing needed. The build makes compressed, phone-sized versions automatically.
 
 ## Running it locally (optional)
 

@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
@@ -16,13 +17,20 @@ const fmt = (d: Date) =>
 
   <ul class="post-list">
     {posts.map((post) => (
-      <li>
+      <li class={post.data.cover ? 'has-cover' : ''}>
+        {post.data.cover && (
+          <a href={`/posts/${post.id}/`} class="thumb" tabindex="-1" aria-hidden="true">
+            <Image src={post.data.cover} alt="" width={360} height={240} />
+          </a>
+        )}
+        <div>
         <div class="meta">
           <span>{fmt(post.data.date)}</span>
           {post.data.location && <span>{post.data.location}</span>}
         </div>
         <h2><a href={`/posts/${post.id}/`}>{post.data.title}</a></h2>
         <p>{post.data.description}</p>
+        </div>
       </li>
     ))}
   </ul>
