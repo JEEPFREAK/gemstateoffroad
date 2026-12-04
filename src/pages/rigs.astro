@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import grizzly from '../content/posts/wilson-creek/cover.jpg';
+
+// To add or change a rig photo: put the image in src/assets/rigs/ and import it here.
+const rigs = [
+  {
+    name: '1992 Chevrolet Blazer',
+    nickname: 'The full-size',
+    photo: null,
+    photoAlt: '',
+    specs: [
+      ['Engine', '5.7L V8'],
+      ['Rear axle', 'Swapped to a "heavy-half" 3/4-ton baby 14-bolt'],
+      ['Gears', '4.10 front and rear'],
+      ['Lift', '2 inch'],
+      ['Tires', '33" BFGoodrich All-Terrains'],
+    ],
+    notes: 'The trail truck. Big, simple, and good for the long forest service roads and rocky climbs.',
+  },
+  {
+    name: '1998 Yamaha Grizzly 600',
+    nickname: 'The quad',
+    photo: grizzly,
+    photoAlt: 'Black 1998 Yamaha Grizzly 600 parked high on the Wilson Creek loop',
+    specs: [
+      ['Model', 'YFM600'],
+      ['Seen on', 'Wilson Creek loop, Owyhee Front'],
+    ],
+    notes: 'Narrow enough for the tight stuff, old enough not to worry about scratches. Still learning what it (and I) can do.',
+  },
+];
+---
+<Base title="Rigs" description="The machines behind Gem State Offroad: a 1992 Chevy Blazer and a 1998 Yamaha Grizzly 600.">
+  <article>
+    <header>
+      <h1>The rigs</h1>
+      <p class="lede">Two machines, two very different ways to get into the backcountry.</p>
+    </header>
+
+    {rigs.map((rig) => (
+      <section class="rig">
+        {rig.photo ? (
+          <Image src={rig.photo} alt={rig.photoAlt} widths={[720, 1100]} sizes="(max-width: 760px) 100vw, 736px" />
+        ) : (
+          <div class="rig-photo-placeholder" aria-hidden="true">Photo coming soon</div>
+        )}
+        <div class="meta"><span>{rig.nickname}</span></div>
+        <h2>{rig.name}</h2>
+        <p>{rig.notes}</p>
+        <table>
+          <tbody>
+            {rig.specs.map(([k, v]) => (
+              <tr><th scope="row">{k}</th><td>{v}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    ))}
+  </article>
+</Base>
+
+<style>
+  .rig { margin-bottom: 3.5rem; }
+  .rig h2 { font-size: 1.8rem; margin: 0.3rem 0 0.5rem; }
+  .rig img, .rig-photo-placeholder {
+    display: block; width: 100%; height: auto; border-radius: 6px; margin-bottom: 1.25rem;
+  }
+  .rig-photo-placeholder {
+    aspect-ratio: 16 / 9;
+    display: grid; place-items: center;
+    background: repeating-linear-gradient(135deg, var(--paper), var(--paper) 14px, var(--bg) 14px, var(--bg) 28px);
+    border: 1px dashed var(--line);
+    color: var(--muted);
+    font-family: var(--display); text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .rig table { border-collapse: collapse; width: 100%; font-size: 1rem; }
+  .rig th, .rig td { border-bottom: 1px solid var(--line); padding: 0.55rem 0.5rem; text-align: left; vertical-align: top; }
+  .rig th { width: 9rem; font-family: var(--display); text-transform: uppercase; font-weight: 500; letter-spacing: 0.05em; font-size: 0.85rem; color: var(--pine); }
+</style>
