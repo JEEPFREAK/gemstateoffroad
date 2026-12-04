@@ -128,6 +128,8 @@ article .lede { color: var(--muted); font-size: 1.25rem; font-style: italic; mar
 .prose h2 { font-size: 1.5rem; margin-top: 2.5rem; }
 .prose h3 { font-size: 1.2rem; margin-top: 2rem; }
 .prose img { display: block; max-width: 100%; height: auto; border-radius: 4px; margin: 2rem 0 0.5rem; }
+/* Keep tall (portrait) photos from filling the whole screen */
+.prose img[height] { max-height: 75vh; width: auto; object-fit: contain; }
 /* An italic line right after a photo becomes its caption */
 .prose p:has(> img) + p > em:only-child,
 .prose p > img + em { display: block; color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }

@@ -1,20 +1,31 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import rig from '../content/posts/wilson-creek/cover.jpg';
 ---
-<Base title="About" description="About Gem State Offroad.">
+<Base title="About" description="About Gem State Offroad and the rider behind it.">
   <article>
     <header>
       <h1>About</h1>
-      <p class="lede">One rig, a lot of forest service roads, and notes worth sharing.</p>
+      <p class="lede">One old Grizzly, a lot of Idaho dirt, and honest notes from the trail.</p>
     </header>
+    <Image class="cover" src={rig} alt="Cameron's 1998 Yamaha Grizzly 600 parked high on the Wilson Creek loop" widths={[720, 1100, 1600]} sizes="(max-width: 1100px) 100vw, 1100px" />
     <div class="prose">
       <p>
-        Gem State Offroad is a running log of trails, overland routes, and rig work across
-        Idaho, from the Owyhees to the Panhandle. Expect honest trail conditions, what broke,
-        what worked, and where the good camp spots are (within reason).
+        I'm Cameron White. I ride a 1998 Yamaha Grizzly 600, and I'm still learning, which
+        is part of the fun. Gem State Offroad is where I keep track of the trails I run around
+        Idaho: what the conditions were, how hard it really was, and where I had to call it.
       </p>
       <p>
-        <em>Replace this with your own intro: who you are, what you drive, and how to reach you.</em>
+        Expect straight trail reports from a novice rider's point of view, lots of photos,
+        and the occasional "I turned around here." If a write-up helps you decide whether a
+        trail is right for you and your machine, it did its job.
+      </p>
+      <h2>Ride smart</h2>
+      <p>
+        Stay on designated routes, check the land manager's conditions before you go, and pack
+        out what you pack in. Trail difficulty changes with weather and season, so treat my
+        reports as a snapshot from the day I rode.
       </p>
     </div>
   </article>
